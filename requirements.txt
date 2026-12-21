@@ -38,3 +38,6 @@ python-logging-loki
 netifaces
 ufile
 multibucket
+loki-service
+pixlib
+maillite
