@@ -1,6 +1,6 @@
 FROM pytorch/pytorch:2.10.0-cuda13.0-cudnn9-runtime
 
-ENV HOSTNAME='comfyui-gpu'
+ENV HOSTNAME='rmbg-gpu'
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
 ENV MAX_CONTINUOUS_TASK=5
 ENV TASK_NUMBER=1
@@ -37,6 +37,5 @@ RUN python -m pip install pip -U && python -m pip install -r /tmp/requirements.t
 
 RUN mkdir -p /etc/supervisor/conf.d
 
-RUN mv /workspace/conf/redis.conf /etc/redis/redis.conf
-
-RUN mv /workspace/conf/redis-service.conf /etc/supervisor/conf.d/
+COPY conf/redis.conf /etc/redis/redis.conf
+COPY conf/redis-service.conf /etc/supervisor/conf.d/
