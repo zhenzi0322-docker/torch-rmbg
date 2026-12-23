@@ -1,4 +1,4 @@
-FROM pytorch/pytorch:2.10.0-cuda13.0-cudnn9-runtime
+FROM pytorch/pytorch:2.10.0-cuda13.0-cudnn9-runtime-microsoft-ubuntu22.04
 
 ENV HOSTNAME='rmbg-gpu'
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
