@@ -2,6 +2,12 @@ name: Build and Push Docker Image
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "镜像版本号（例如 v1.2.3，不带 v 也行）"
+        required: true
+        type: string
+        default: "v0.0.0"
   push:
     tags:
       - "v*"
@@ -43,10 +49,28 @@ jobs:
 
       - name: Extract tag name
         id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          REF: ${{ github.ref }}
         run: |
-          TAG=${GITHUB_REF#refs/tags/}
-          echo "TAG=${TAG}" >> $GITHUB_OUTPUT
-          echo "DATE=$(date +%Y%m%d)" >> $GITHUB_OUTPUT
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$INPUT_VERSION"
+          else
+            TAG="${REF#refs/tags/}"
+          fi
+          if [ -z "$TAG" ]; then
+            echo "版本号不能为空" >&2
+            exit 1
+          fi
+          # 允许用户不写 v 前缀，自动补上，保持和 push tag 触发时一致
+          case "$TAG" in
+            v*) : ;;
+            *)  TAG="v$TAG" ;;
+          esac
+          echo "TAG=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "DATE=$(date +%Y%m%d)" >> "$GITHUB_OUTPUT"
+          echo "将构建并推送镜像 tag: ${TAG}"
 
       - name: Build and push
         uses: docker/build-push-action@v5
