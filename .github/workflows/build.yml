@@ -15,7 +15,7 @@ on:
 env:
   # 阿里云 ACR 地址（个人版/企业版不同，替换成你的）
   REGISTRY: registry.cn-shenzhen.aliyuncs.com
-  NAMESPACE: zhenzi0322
+  NAMESPACE: koukoutu
   IMAGE_NAME: torch-rmbg
   BUILDX_NO_DEFAULT_ATTESTATIONS: 1
 
@@ -27,9 +27,9 @@ jobs:
       matrix:
         include:
           - dockerfile: Dockerfile
-            cuda_suffix: cu13.0
-          - dockerfile: Dockerfile.cuda12.8
-            cuda_suffix: cu12.8
+            cuda_suffix: py311-cuda13.0-ubuntu22.04
+          # - dockerfile: Dockerfile.cuda12.8
+          #   cuda_suffix: cu12.8
 
     steps:
       - name: Checkout code
@@ -82,7 +82,7 @@ jobs:
           sbom: false
           outputs: type=image,oci-mediatypes=false
           tags: |
-            ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.TAG }}-${{ matrix.cuda_suffix }}
+            ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}:${{ matrix.cuda_suffix }}-${{ steps.meta.outputs.TAG }}
             ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}:latest-${{ matrix.cuda_suffix }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
