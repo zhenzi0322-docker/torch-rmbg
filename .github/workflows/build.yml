@@ -83,7 +83,6 @@ jobs:
           outputs: type=image,oci-mediatypes=false
           tags: |
             ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}:${{ matrix.cuda_suffix }}-${{ steps.meta.outputs.TAG }}
-            ${{ env.REGISTRY }}/${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}:latest-${{ matrix.cuda_suffix }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
           platforms: linux/amd64
