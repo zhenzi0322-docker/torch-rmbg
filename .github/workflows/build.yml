@@ -7,7 +7,7 @@ on:
         description: "镜像版本号（例如 v1.2.3，不带 v 也行）"
         required: true
         type: string
-        default: "v0.0.0"
+        default: "v1.0"
   push:
     tags:
       - "v*"
